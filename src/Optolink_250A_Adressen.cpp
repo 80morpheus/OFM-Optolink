@@ -1,7 +1,6 @@
-#include <OptolinkModule.h>
+#include "OptolinkModule.h"
 
-#if defined(OPTOMODULE_250A)
-void OptolinkModule::Adressen_Abfrage()
+void OptolinkModule::Adressen_Abfrage_250A()
 {
     //Warmwasser
     Datapoints_Abfrage[0].address = 0x01CD;     // Warmwasser Speicher Oben Temperatur
@@ -110,20 +109,20 @@ void OptolinkModule::Adressen_Abfrage()
     Datapoints_Abfrage[29].divider = 1;           
 }
 
-void OptolinkModule::Adressen_Konfiguration_WW()
+void OptolinkModule::Adressen_Konfiguration_WW_250A()
 {
     Datapoints_Konfiguration_WW[0].address = 0x6000;     // Warmwasser Solltemperatur
     Datapoints_Konfiguration_WW[0].length = 3;
     Datapoints_Konfiguration_WW[0].divider = 10;
 }
 
-void OptolinkModule::Adressen_Konfiguration_Verdichter() 
+void OptolinkModule::Adressen_Konfiguration_Verdichter_250A() 
 {
     Datapoints_Konfiguration_Verdichter[0].address = 0x6000;      // Analgenschema
 
 }
 
-void OptolinkModule::Adressen_Schaltzeiten_HK1()
+void OptolinkModule::Adressen_Schaltzeiten_HK1_250A()
 {
     Datapoints_Schaltzeiten_HK1[0].address = 0x9200;     // Schaltzeiten HK1 MO 1
     Datapoints_Schaltzeiten_HK1[0].length = 3; 
@@ -239,7 +238,7 @@ void OptolinkModule::Adressen_Schaltzeiten_HK1()
     Datapoints_Schaltzeiten_HK1[55].length = 3;
 }
 
-void OptolinkModule::Adressen_Schaltzeiten_HK2() {
+void OptolinkModule::Adressen_Schaltzeiten_HK2_250A() {
     Datapoints_Schaltzeiten_HK2[0].address = 0x9238;     // Schaltzeiten HK2 MO 1
     Datapoints_Schaltzeiten_HK2[0].length = 3;
     Datapoints_Schaltzeiten_HK2[1].address = 0x9239;     // Schaltzeiten HK2 MO 2
@@ -338,7 +337,7 @@ void OptolinkModule::Adressen_Schaltzeiten_HK2() {
     Datapoints_Schaltzeiten_HK2[47].length = 3;
 }
 
-void OptolinkModule::Adressen_Schaltzeiten_HK3() {
+void OptolinkModule::Adressen_Schaltzeiten_HK3_250A() {
     Datapoints_Schaltzeiten_HK3[0].address = 0x9270;     // Schaltzeiten HK3 MO 1
     Datapoints_Schaltzeiten_HK3[0].length = 3;
     Datapoints_Schaltzeiten_HK3[1].address = 0x9271;     // Schaltzeiten HK3 MO 2
@@ -437,7 +436,7 @@ void OptolinkModule::Adressen_Schaltzeiten_HK3() {
     Datapoints_Schaltzeiten_HK3[47].length = 3;
 }
 
-void OptolinkModule::Adressen_Schaltzeiten_WW() {
+void OptolinkModule::Adressen_Schaltzeiten_WW_250A() {
     Datapoints_Schaltzeiten_WW[0].address = 0x92E0;     // Schaltzeiten WW MO 1
     Datapoints_Schaltzeiten_WW[0].length = 3;
     Datapoints_Schaltzeiten_WW[1].address = 0x92E1;     // Schaltzeiten WW MO 2
@@ -536,7 +535,7 @@ void OptolinkModule::Adressen_Schaltzeiten_WW() {
     Datapoints_Schaltzeiten_WW[47].length = 3;
 }
 
-void OptolinkModule::Adressen_Schaltzeiten_GR() {
+void OptolinkModule::Adressen_Schaltzeiten_GR_250A() {
     Datapoints_Schaltzeiten_GR[0].address = 0x9388;     // Schaltzeiten GR MO 1
     Datapoints_Schaltzeiten_GR[0].length = 3;
     Datapoints_Schaltzeiten_GR[1].address = 0x9389;     // Schaltzeiten GR MO 2
@@ -634,4 +633,3 @@ void OptolinkModule::Adressen_Schaltzeiten_GR() {
     Datapoints_Schaltzeiten_GR[47].address = 0x93B7;     // Schaltzeiten GR SO 8
     Datapoints_Schaltzeiten_GR[47].length = 3;
 }
-#endif

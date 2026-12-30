@@ -1,38 +1,52 @@
 #pragma once
 #include "OpenKNX.h"
+#include "knxprod.h"
 #include <VitoWiFi.h>
 //#include <OptolinkP300.hpp>
 #include <functional>
 
-#if (defined(OPTOMODULE_200A) + defined(OPTOMODULE_250A) + defined(OPTOMODULE_300A)) > 1
-#error "Define only one Optolink model"
-#endif
-
-#if !defined(OPTOMODULE_200A) && !defined(OPTOMODULE_250A) && !defined(OPTOMODULE_300A)
-#define OPTOMODULE_200A
-#endif
-
-#if defined(OPTOMODULE_200A)
-#define OPTOMODULE_Modell "200A"
-#elif defined(OPTOMODULE_250A)
-#define OPTOMODULE_Modell "250A"
-#else
-#define OPTOMODULE_Modell "300A"
-#endif
-
-
-#if defined(OPTOMODULE_200A)
-#include "Optolink_200A_Adressen.h"
-#endif
-
-#if defined(OPTOMODULE_300A)
-#include "Optolink_300A_Adressen.h"
-#endif
+// All implementations are now in OptolinkModule.cpp and the three address .cpp files
 
 
 class OptolinkModule : public OpenKNX::Module
 {
   private:
+    // Three implementations for different heater types - Adressen_Abfrage
+    void Adressen_Abfrage_200A();
+    void Adressen_Abfrage_250A();
+    void Adressen_Abfrage_300A();
+    
+    // Three implementations for different heater types - Adressen_Konfiguration_WW
+    void Adressen_Konfiguration_WW_200A();
+    void Adressen_Konfiguration_WW_250A();
+    void Adressen_Konfiguration_WW_300A();
+    
+    // Three implementations for different heater types - Adressen_Konfiguration_Verdichter
+    void Adressen_Konfiguration_Verdichter_200A();
+    void Adressen_Konfiguration_Verdichter_250A();
+    void Adressen_Konfiguration_Verdichter_300A();
+    
+    // Three implementations for different heater types - Schaltzeiten
+    void Adressen_Schaltzeiten_HK1_200A();
+    void Adressen_Schaltzeiten_HK1_250A();
+    void Adressen_Schaltzeiten_HK1_300A();
+    
+    void Adressen_Schaltzeiten_HK2_200A();
+    void Adressen_Schaltzeiten_HK2_250A();
+    void Adressen_Schaltzeiten_HK2_300A();
+    
+    void Adressen_Schaltzeiten_HK3_200A();
+    void Adressen_Schaltzeiten_HK3_250A();
+    void Adressen_Schaltzeiten_HK3_300A();
+    
+    void Adressen_Schaltzeiten_WW_200A();
+    void Adressen_Schaltzeiten_WW_250A();
+    void Adressen_Schaltzeiten_WW_300A();
+    
+    void Adressen_Schaltzeiten_GR_200A();
+    void Adressen_Schaltzeiten_GR_250A();
+    void Adressen_Schaltzeiten_GR_300A();
+    
     void VitoWiFi_onError();
     void VitoWifi_onResponse();
     //VitoWiFi::VitoWiFi<VitoWiFi::VS2> vitoWiFi{&SERIAL1};
@@ -99,4 +113,5 @@ class OptolinkModule : public OpenKNX::Module
 
 
 extern OptolinkModule openknxOptolinkModule;
+
 

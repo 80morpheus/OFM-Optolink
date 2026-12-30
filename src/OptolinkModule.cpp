@@ -1,7 +1,7 @@
 #include "OptolinkModule.h"
-#include "OpenKNX.h"
-#include <utility>
-#include <VitoWiFi.h>
+//#include "OpenKNX.h"
+//#include <utility>
+
 
 
 
@@ -38,6 +38,111 @@ void OptolinkModule::setup(bool configured)
     logInfoP("Setup0:");
     logIndentUp();
     logIndentDown();
+}
+
+// Main methods that call the appropriate implementation based on ParamOPTO_HeaterType
+void OptolinkModule::Adressen_Abfrage()
+{
+    uint8_t heaterType = ParamOPTO_HeaterType;
+    
+    switch (heaterType)
+    {
+        case 1: Adressen_Abfrage_200A(); break;
+        case 2: Adressen_Abfrage_250A(); break;
+        case 3: Adressen_Abfrage_300A(); break;
+        default: logInfoP("Unknown heater type: %d", heaterType); break;
+    }
+}
+
+void OptolinkModule::Adressen_Konfiguration_WW()
+{
+    uint8_t heaterType = ParamOPTO_HeaterType;
+    
+    switch (heaterType)
+    {
+        case 1: Adressen_Konfiguration_WW_200A(); break;
+        case 2: Adressen_Konfiguration_WW_250A(); break;
+        case 3: Adressen_Konfiguration_WW_300A(); break;
+        default: logInfoP("Unknown heater type: %d", heaterType); break;
+    }
+}
+
+void OptolinkModule::Adressen_Konfiguration_Verdichter()
+{
+    uint8_t heaterType = ParamOPTO_HeaterType;
+    
+    switch (heaterType)
+    {
+        case 1: Adressen_Konfiguration_Verdichter_200A(); break;
+        case 2: Adressen_Konfiguration_Verdichter_250A(); break;
+        case 3: Adressen_Konfiguration_Verdichter_300A(); break;
+        default: logInfoP("Unknown heater type: %d", heaterType); break;
+    }
+}
+
+void OptolinkModule::Adressen_Schaltzeiten_HK1()
+{
+    uint8_t heaterType = ParamOPTO_HeaterType;
+    
+    switch (heaterType)
+    {
+        case 1: Adressen_Schaltzeiten_HK1_200A(); break;
+        case 2: Adressen_Schaltzeiten_HK1_250A(); break;
+        case 3: Adressen_Schaltzeiten_HK1_300A(); break;
+        default: logInfoP("Unknown heater type: %d", heaterType); break;
+    }
+}
+
+void OptolinkModule::Adressen_Schaltzeiten_HK2()
+{
+    uint8_t heaterType = ParamOPTO_HeaterType;
+    
+    switch (heaterType)
+    {
+        case 1: Adressen_Schaltzeiten_HK2_200A(); break;
+        case 2: Adressen_Schaltzeiten_HK2_250A(); break;
+        case 3: Adressen_Schaltzeiten_HK2_300A(); break;
+        default: logInfoP("Unknown heater type: %d", heaterType); break;
+    }
+}
+
+void OptolinkModule::Adressen_Schaltzeiten_HK3()
+{
+    uint8_t heaterType = ParamOPTO_HeaterType;
+    
+    switch (heaterType)
+    {
+        case 1: Adressen_Schaltzeiten_HK3_200A(); break;
+        case 2: Adressen_Schaltzeiten_HK3_250A(); break;
+        case 3: Adressen_Schaltzeiten_HK3_300A(); break;
+        default: logInfoP("Unknown heater type: %d", heaterType); break;
+    }
+}
+
+void OptolinkModule::Adressen_Schaltzeiten_WW()
+{
+    uint8_t heaterType = ParamOPTO_HeaterType;
+    
+    switch (heaterType)
+    {
+        case 1: Adressen_Schaltzeiten_WW_200A(); break;
+        case 2: Adressen_Schaltzeiten_WW_250A(); break;
+        case 3: Adressen_Schaltzeiten_WW_300A(); break;
+        default: logInfoP("Unknown heater type: %d", heaterType); break;
+    }
+}
+
+void OptolinkModule::Adressen_Schaltzeiten_GR()
+{
+    uint8_t heaterType = ParamOPTO_HeaterType;
+    
+    switch (heaterType)
+    {
+        case 1: Adressen_Schaltzeiten_GR_200A(); break;
+        case 2: Adressen_Schaltzeiten_GR_250A(); break;
+        case 3: Adressen_Schaltzeiten_GR_300A(); break;
+        default: logInfoP("Unknown heater type: %d", heaterType); break;
+    }
 }
 
 
@@ -131,15 +236,20 @@ bool OptolinkModule::processCommand(const std::string cmd, bool diagnoseKo)
         logIndentUp();
         logInfoP("Optolink MODULE INFORMATION");
         //logInfoP("Heater Typer:           %s", OPTOMODULE_HEATERTYPE);
-#ifdef OPTOMODULE_200A
-        logInfoP("Wärmepumpe:              %s", OPTOMODULE_Modell);
-#endif
-#ifdef OPTOMODULE_250A
-        logInfoP("Wärmepumpe:              %s", OPTOMODULE_Modell);
-#endif
-#ifdef OPTOMODULE_300A
-        logInfoP("Wärmepumpe:              %s", OPTOMODULE_Modell);
-#endif
+        // Runtime selection based on ParamOPTO_HeaterType
+        uint8_t heaterType = ParamOPTO_HeaterType;
+        if (heaterType == 1)
+        {
+            logInfoP("Wärmepumpe: Viessmann Vitocal 200-A");
+        }
+        else if (heaterType == 2)
+        {
+            logInfoP("Wärmepumpe: Viessmann Vitocal 250-A");
+        }
+        else if (heaterType == 3)
+        {
+            logInfoP("Wärmepumpe: Viessmann Vitocal 300-A");
+        }
         logInfoP("Parameter Abfrage configuration:");
         logIndentDown();
         logInfoP("--------------------------------------------------------------------------------");
